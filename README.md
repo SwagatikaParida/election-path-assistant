@@ -114,3 +114,5 @@ Open `tests.html` in your browser to see the test results.
 
 This project is for educational planning purposes. Always confirm exact dates and legal requirements with your local election authority.
 
+## public page 
+https://swagatikaparida.github.io/election-path-assistant/
