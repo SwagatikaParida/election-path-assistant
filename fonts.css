@@ -1,0 +1,17 @@
+@font-face {
+  font-family: "CivicSans";
+  src:
+    local("Trebuchet MS"),
+    local("Avenir Next"),
+    local("Segoe UI");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CivicSerif";
+  src:
+    local("Palatino Linotype"),
+    local("Book Antiqua"),
+    local("Garamond");
+  font-display: swap;
+}

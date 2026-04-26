@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+    />
+    <meta
+      name="description"
+      content="Interactive election education assistant for understanding voting process, timelines, and action steps."
+    />
+    <title>Election Path Assistant</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+    <header class="hero">
+      <p class="eyebrow">CIVIC GUIDE</p>
+      <h1>Election Path Assistant</h1>
+      <p class="subtitle">
+        Follow each step from registration to results with clear timelines, simple choices,
+        and personalized reminders.
+      </p>
+    </header>
+
+    <main id="main-content" class="layout">
+      <section class="panel assistant" aria-labelledby="assistant-title">
+        <h2 id="assistant-title">Plan Your Election Journey</h2>
+        <p class="panel-copy">
+          Answer a few questions and get a custom timeline and checklist.
+        </p>
+
+        <form id="assistant-form" class="assistant-form">
+          <label for="country">Country</label>
+          <select id="country" required>
+            <option value="" disabled selected>Select one</option>
+            <option value="us">United States</option>
+            <option value="ca">Canada</option>
+            <option value="in">India</option>
+          </select>
+
+          <label for="state-region">State / Region</label>
+          <select id="state-region" required>
+            <option value="" disabled selected>Select country first</option>
+          </select>
+
+          <label for="election-type">Election Type</label>
+          <select id="election-type" required>
+            <option value="" disabled selected>Select one</option>
+            <option value="national">National / Federal</option>
+            <option value="state">State / Regional</option>
+            <option value="local">Local / Municipal</option>
+          </select>
+
+          <label for="voter-status">Your Voter Status</label>
+          <select id="voter-status" required>
+            <option value="" disabled selected>Select one</option>
+            <option value="new">New voter</option>
+            <option value="registered">Already registered</option>
+            <option value="moved">Moved recently</option>
+          </select>
+
+          <label for="vote-method">Preferred Voting Method</label>
+          <select id="vote-method" required>
+            <option value="" disabled selected>Select one</option>
+            <option value="in-person">In-person on Election Day</option>
+            <option value="early">Early in-person voting</option>
+            <option value="mail">Vote by mail / absentee</option>
+          </select>
+
+          <button type="submit" class="btn">Build My Plan</button>
+        </form>
+
+        <div class="action-row" aria-label="plan actions">
+          <button id="save-plan" class="btn btn-alt" type="button">Save Plan</button>
+          <button id="load-plan" class="btn btn-alt" type="button">Load Plan</button>
+          <button id="export-plan" class="btn btn-alt" type="button">Export Checklist</button>
+          <button id="print-plan" class="btn btn-alt" type="button">Print</button>
+        </div>
+        <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel chat" aria-labelledby="chat-title">
+        <h2 id="chat-title">Guided Chat</h2>
+        <p class="panel-copy">Prefer conversation? Use the quick prompts below.</p>
+        <div id="chat-log" class="chat-log" aria-live="polite"></div>
+        <div id="chat-choices" class="chat-choices" aria-label="chat choices"></div>
+      </section>
+
+      <section class="panel output" aria-live="polite" aria-labelledby="results-title">
+        <h2 id="results-title">Your Personalized Timeline</h2>
+        <div id="deadline-note" class="deadline-note empty-state">
+          Select your location to show jurisdiction-specific planning dates.
+        </div>
+        <div id="timeline" class="timeline empty-state">
+          <p>Complete the form to generate your election timeline.</p>
+        </div>
+      </section>
+
+      <section class="panel checklist" aria-labelledby="checklist-title">
+        <h2 id="checklist-title">Action Checklist</h2>
+        <ul id="checklist-items" class="checklist-items empty-state">
+          <li>Generate a plan to see your action checklist.</li>
+        </ul>
+      </section>
+
+      <section class="panel faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Quick Answers</h2>
+        <details>
+          <summary>What if I miss a registration deadline?</summary>
+          <p>
+            Check whether same-day registration is available in your jurisdiction and what
+            documents are accepted.
+          </p>
+        </details>
+        <details>
+          <summary>How can I track my mail ballot?</summary>
+          <p>
+            Most election offices offer ballot tracking online. Use your voter details to see
+            when your ballot is sent, received, and counted.
+          </p>
+        </details>
+        <details>
+          <summary>What ID do I need to vote?</summary>
+          <p>
+            ID requirements vary by location. Review your local election authority's accepted
+            IDs and bring backup identification if possible.
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Tip: Confirm exact dates with your local election office. This assistant is for
+        educational planning.
+      </p>
+      <p>
+        Official sources: Use your election authority website for exact legal requirements.
+      </p>
+    </footer>
+
+    <noscript>This assistant requires JavaScript to generate personalized plans.</noscript>
+    <script src="script.js"></script>
+  </body>
+</html>
